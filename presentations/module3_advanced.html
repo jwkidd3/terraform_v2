@@ -1517,7 +1517,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: 1.17.2
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate

@@ -58,7 +58,30 @@ Leave **VPC** and **Subnet** at their default values.
 
 > **IMPORTANT:** You must click **Open** to enter the Cloud9 IDE. All remaining commands in this lab are run inside the **Cloud9 terminal** (the shell panel at the bottom of the IDE).
 
-### Step 5: Verify Environment
+### Step 5: Attach the Lab IAM Role to Your Cloud9 Instance
+
+Cloud9 normally uses short-lived "AWS managed temporary credentials" that block some AWS actions and can't be used outside Cloud9. This course uses an IAM role instead.
+
+1. In the AWS console (still in **us-east-1**), open **EC2** → **Instances**
+2. Select your instance: its name starts with `aws-cloud9-<your-username>-`
+3. Choose **Actions** → **Security** → **Modify IAM role**
+4. Select **`labrole`** and click **Update IAM role**
+
+### Step 6: Turn Off AWS Managed Temporary Credentials
+
+1. In the Cloud9 IDE, click the **gear icon** (top right) to open **Preferences**
+2. Go to **AWS Settings** → **Credentials**
+3. Turn **off** **AWS managed temporary credentials**
+4. In the Cloud9 terminal, remove any leftover credentials file and confirm the role is in use:
+
+```bash
+rm -f ~/.aws/credentials
+aws sts get-caller-identity
+```
+
+The `Arn` in the output must contain `assumed-role/labrole/`. If it still shows `user/...` or a Cloud9 session, recheck the toggle in Step 6 and the role in Step 5.
+
+### Step 7: Verify Environment
 
 Run the following commands in the **Cloud9 terminal**:
 
@@ -76,7 +99,7 @@ free -h
 git --version
 ```
 
-### Step 6: Clone the Course Repository
+### Step 8: Clone the Course Repository
 
 ```bash
 cd ~/environment
@@ -99,7 +122,7 @@ A fresh Cloud9 environment has a small 10 GB disk and no Terraform. The course r
 | Step | What `setup.sh` does |
 |------|----------------------|
 | 1 | Grows the Cloud9 disk (EBS root volume) to **100 GB** and extends the filesystem |
-| 2 | Installs **Terraform 1.9.8** (checksum-verified), plus `unzip`, `jq`, and `git` |
+| 2 | Installs **Terraform 1.17.2** (checksum-verified), plus `unzip`, `jq`, and `git` |
 | 3 | Starts Docker, which this lab uses as a local sandbox (no later lab needs it) |
 | 4 | Saves your username to `~/.bashrc` as `TF_VAR_username` |
 
@@ -118,7 +141,7 @@ The disk resize takes about a minute. The disk grows while Cloud9 keeps running 
 ==> Setup complete
     Username:    user1
     Disk:        100G
-    Terraform:   Terraform v1.9.8
+    Terraform:   Terraform v1.17.2
     Docker:      25.0.x
     AWS CLI:     aws-cli/2.x.x
     Git:         2.x.x
@@ -150,7 +173,7 @@ docker ps
 
 **Expected output:**
 ```
-Terraform v1.9.8
+Terraform v1.17.2
 ```
 
 ---

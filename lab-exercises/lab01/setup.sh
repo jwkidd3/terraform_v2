@@ -27,12 +27,12 @@
 #
 # Environment overrides:
 #   TARGET_SIZE_GB      volume size in GB (default 100)
-#   TERRAFORM_VERSION   Terraform version (default 1.9.8)
+#   TERRAFORM_VERSION   Terraform version (default 1.17.2)
 
 set -euo pipefail
 
 TARGET_SIZE_GB="${TARGET_SIZE_GB:-100}"
-TERRAFORM_VERSION="${TERRAFORM_VERSION:-1.9.8}"
+TERRAFORM_VERSION="${TERRAFORM_VERSION:-1.17.2}"
 USERNAME="${1:-${TF_VAR_username:-}}"
 
 info() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }

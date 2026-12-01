@@ -949,7 +949,7 @@ $ terraform state mv aws_instance.web aws_instance.web_server</div>
                             <ul>
                                 <li>Console sign-in to the <strong>shared class AWS account</strong> (one account for all students)</li>
                                 <li>Your assigned username (<code>user1</code>, <code>user2</code>, …)</li>
-                                <li>The AWS Cloud9 environment you create in Lab 1 (in <strong>us-east-1</strong>, connection type <strong>SSH</strong>, not SSM)</li>
+                                <li>The AWS Cloud9 environment you create in Lab 1 (in <strong>us-east-1</strong>, connection type <strong>SSH</strong>, not SSM; attach <code>labrole</code> and turn off AWS managed temporary credentials)</li>
                             </ul>
                         </div>
 
@@ -1002,12 +1002,12 @@ $ bash lab-exercises/lab01/setup.sh user1
 $ source ~/.bashrc</div>
                     </div>
                     <div class="column">
-                        <p style="font-size: 0.75em;"><code>setup.sh</code> grows the disk to 100 GB (no reboot), installs Terraform 1.9.8, unzip, jq and git, and saves <code>TF_VAR_username</code> to <code>~/.bashrc</code>.</p>
+                        <p style="font-size: 0.75em;"><code>setup.sh</code> grows the disk to 100 GB (no reboot), installs Terraform 1.17.2, unzip, jq and git, and saves <code>TF_VAR_username</code> to <code>~/.bashrc</code>.</p>
                         <ol start="5">
                             <li>Quick checks:</li>
                         </ol>
                         <div class="command-demo">$ df -h /              # Size ~100G
-$ terraform version    # v1.9.8</div>
+$ terraform version    # v1.17.2</div>
                     </div>
                 </div>
             </section>
@@ -1021,7 +1021,7 @@ $ terraform version    # v1.9.8</div>
                         <h3>🎯 What You'll Build:</h3>
                         <ul style="font-size: 1.1em; line-height: 1.6;">
                             <li>✅ Create your AWS Cloud9 environment (us-east-1, SSH connection)</li>
-                            <li>✅ Run setup.sh (100 GB disk, Terraform 1.9.8, username)</li>
+                            <li>✅ Run setup.sh (100 GB disk, Terraform 1.17.2, username)</li>
                             <li>✅ Deploy your first resource: a local web server container (Lab 1 only)</li>
                             <li>✅ Practice the terraform init, plan, apply, destroy workflow and inspect state</li>
                         </ul>

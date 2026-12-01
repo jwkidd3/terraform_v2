@@ -886,7 +886,7 @@ import {
   }
 }</code></pre>
                     <div class="highlight">
-                        <p><strong>💡 Note:</strong> S3 native locking is GA in Terraform 1.11, which also deprecates DynamoDB-based locking (<code>dynamodb_table</code>). It is not available on the class's Terraform 1.9.8 - the labs use local state. A stuck lock can be cleared with <code>terraform force-unlock LOCK_ID</code> - only when you are sure no run is active.</p>
+                        <p><strong>💡 Note:</strong> S3 native locking is GA in Terraform 1.11, which also deprecates DynamoDB-based locking (<code>dynamodb_table</code>). The labs use local state. A stuck lock can be cleared with <code>terraform force-unlock LOCK_ID</code> - only when you are sure no run is active.</p>
                     </div>
                 </section>
             

@@ -79,12 +79,12 @@ For Labs 10–12, each student creates their own free-tier TFC organization, nam
 |------------------------|--------------------|---------------------------------|
 | `username`             | per-student        | from their assignment           |
 | `aws_region`           | **`us-east-2`**    | the class deployment region     |
-| `AWS_ACCESS_KEY_ID`    | env var, sensitive | the shared account's access key — you hand this out (READMEs say "provided by your instructor") |
+| `AWS_ACCESS_KEY_ID`    | env var, sensitive | the student's IAM user access key — you hand this out (READMEs say "provided by your instructor") |
 | `AWS_SECRET_ACCESS_KEY`| env var, sensitive | matching secret                 |
 
 For Lab 12, the README also has students add `CONFIRM_DESTROY=1` (env var, not sensitive). That variable came from older Terraform Cloud docs and is harmless, but it is **not** what gates destroys in current HCP Terraform: destroy plans require the workspace's **Settings** → **Destruction and Deletion** → **Allow destroy plans** toggle to be enabled. If a student can't queue the Lab 12 destroy, check that toggle first.
 
-**Lab 11 workspaces are created from the CLI.** With `cloud { workspaces { tags = ["lab11"] } }`, `terraform init` prompts for a first workspace name, and `terraform workspace new lab11-development` / `lab11-staging` create the workspaces in HCP Terraform with the `lab11` tag attached (Terraform 1.9.8's cloud backend passes the configured tags on workspace create). Students then add variables in the UI. If a student created a workspace in the UI instead and it doesn't appear in `terraform workspace list`, have them add a key-only `lab11` tag in the UI, or delete it and re-create it with `terraform workspace new`.
+**Lab 11 workspaces are created from the CLI.** With `cloud { workspaces { tags = ["lab11"] } }`, `terraform init` prompts for a first workspace name, and `terraform workspace new lab11-development` / `lab11-staging` create the workspaces in HCP Terraform with the `lab11` tag attached (Terraform's cloud backend passes the configured tags on workspace create). Students then add variables in the UI. If a student created a workspace in the UI instead and it doesn't appear in `terraform workspace list`, have them add a key-only `lab11` tag in the UI, or delete it and re-create it with `terraform workspace new`.
 
 **Pre-class prep:** have students sign up at https://app.terraform.io with a personal email, and verify their email before Day 3.
 
@@ -104,9 +104,9 @@ For Lab 12, the README also has students add `CONFIRM_DESTROY=1` (env var, not s
 
 ## ☁️ Cloud9 Environment Prep
 
-All Cloud9 IDEs are provisioned in **`us-east-1`** with connection type **Secure Shell (SSH)**, not AWS Systems Manager (SSM). Lab 1, Exercise 1.1 tells students to choose SSH. Check this while they create their environments: the connection type can't be changed afterwards, so a wrong choice means deleting and recreating the environment.
+All Cloud9 IDEs are provisioned in **`us-east-1`** with connection type **Secure Shell (SSH)**, not AWS Systems Manager (SSM). In Lab 1, Exercise 1.1 (Steps 5–6), each student attaches the **`labrole`** instance profile (trusted by EC2, `AdministratorAccess`) to their Cloud9 instance and turns **off** "AWS managed temporary credentials" in Cloud9 Preferences. `aws sts get-caller-identity` must then show `assumed-role/labrole/`. Managed temporary credentials block IAM-related actions and can't be used outside Cloud9, which breaks Labs 10–12. Lab 1, Exercise 1.1 tells students to choose SSH. Check this while they create their environments: the connection type can't be changed afterwards, so a wrong choice means deleting and recreating the environment.
 
-In Lab 1, Exercise 1.2, students run `lab-exercises/lab01/setup.sh <username>`. The script grows the root EBS volume to 100 GB, installs Terraform 1.9.8, unzip, jq and git, starts Docker (used only by Lab 1's local warm-up), and saves `TF_VAR_username` to `~/.bashrc`. It is safe to re-run.
+In Lab 1, Exercise 1.2, students run `lab-exercises/lab01/setup.sh <username>`. The script grows the root EBS volume to 100 GB, installs Terraform 1.17.2, unzip, jq and git, starts Docker (used only by Lab 1's local warm-up), and saves `TF_VAR_username` to `~/.bashrc`. It is safe to re-run.
 
 **IAM:** the resize calls `ec2:DescribeInstances`, `ec2:DescribeVolumes`, `ec2:ModifyVolume` and `ec2:DescribeVolumesModifications` from the Cloud9 instance's credentials. If `ec2:ModifyVolume` is denied, the script prints a warning and continues on the original disk. Grant the permission, or resize the volumes yourself beforehand. Budget: 100 GB gp2/gp3 × N students for the length of the class.
 
