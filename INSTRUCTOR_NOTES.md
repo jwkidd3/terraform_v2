@@ -106,6 +106,17 @@ For Lab 12, the README also has students add `CONFIRM_DESTROY=1` (env var, not s
 
 All Cloud9 IDEs are provisioned in **`us-east-1`** with connection type **Secure Shell (SSH)**, not AWS Systems Manager (SSM). In Lab 1, Exercise 1.1 (Steps 5–6), each student attaches the **`labrole`** instance profile (trusted by EC2, `AdministratorAccess`) to their Cloud9 instance and turns **off** "AWS managed temporary credentials" in Cloud9 Preferences. `aws sts get-caller-identity` must then show `assumed-role/labrole/`. Managed temporary credentials block IAM-related actions and can't be used outside Cloud9, which breaks Labs 10–12. Lab 1, Exercise 1.1 tells students to choose SSH. Check this while they create their environments: the connection type can't be changed afterwards, so a wrong choice means deleting and recreating the environment.
 
+**Pre-class: create `labrole` (once per AWS account).** Nothing in the labs creates it. Run as an admin (e.g. in CloudShell):
+
+```bash
+aws iam create-role --role-name labrole --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
+aws iam attach-role-policy --role-name labrole --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
+aws iam create-instance-profile --instance-profile-name labrole
+aws iam add-role-to-instance-profile --instance-profile-name labrole --role-name labrole
+```
+
+Console alternative: IAM → Roles → Create role → AWS service → EC2 → attach `AdministratorAccess` → name it `labrole` (the console creates the instance profile automatically). Skip this if `aws iam get-instance-profile --instance-profile-name labrole` already succeeds.
+
 In Lab 1, Exercise 1.2, students run `lab-exercises/lab01/setup.sh <username>`. The script grows the root EBS volume to 100 GB, installs Terraform 1.17.2, unzip, jq and git, starts Docker (used only by Lab 1's local warm-up), and saves `TF_VAR_username` to `~/.bashrc`. It is safe to re-run.
 
 **IAM:** the resize calls `ec2:DescribeInstances`, `ec2:DescribeVolumes`, `ec2:ModifyVolume` and `ec2:DescribeVolumesModifications` from the Cloud9 instance's credentials. If `ec2:ModifyVolume` is denied, the script prints a warning and continues on the original disk. Grant the permission, or resize the volumes yourself beforehand. Budget: 100 GB gp2/gp3 × N students for the length of the class.
